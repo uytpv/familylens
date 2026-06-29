@@ -1,0 +1,16 @@
+21:05:30.375 [NamespaceSystem-akka.actor.default-dispatcher-4] INFO akka.event.slf4j.Slf4jLogger - Slf4jLogger started
+21:05:30.559 [main] INFO com.firebase.server.forge.App$ - Listening at 127.0.0.1:9000
+21:05:37.607 [NamespaceSystem-akka.actor.default-dispatcher-4] INFO com.firebase.core.namespace.NamespaceActor - fake-server successfully activated FBKV (SurveyIdle(0)) wait: 142ms, init: 0ms
+21:05:37.669 [NamespaceSystem-blocking-namespace-operation-dispatcher-6] INFO com.firebase.core.namespace.StateManager - Namespace fake-server status Active to Active
+21:05:37.711 [FirebaseWorkerPool-1-2] WARN com.firebase.core.persistence.backend.dummy.EmulatorMetadataPersistence - Multiple projectIds are not recommended in single project mode. Requested 
+namespace demo-familylens-default-rtdb, but the emulator is configured for fake-server. To 
+opt-out of single project mode add/set the singleProjectMode: false property in 
+the firebase.json emulators config. 
+21:05:37.716 [NamespaceSystem-akka.actor.default-dispatcher-5] INFO com.firebase.core.namespace.NamespaceActor - demo-familylens-default-rtdb successfully activated FBKV (SurveyIdle(0)) wait: 2ms, init: 0ms
+21:05:37.730 [NamespaceSystem-blocking-namespace-operation-dispatcher-6] INFO com.firebase.core.namespace.StateManager - Namespace demo-familylens-default-rtdb status Active to Active
+21:08:54.236 [FirebaseWorkerPool-1-2] WARN com.firebase.core.persistence.backend.dummy.EmulatorMetadataPersistence - Multiple projectIds are not recommended in single project mode. Requested 
+namespace demo-familylens, but the emulator is configured for fake-server,demo-familylens-default-rtdb. To 
+opt-out of single project mode add/set the singleProjectMode: false property in 
+the firebase.json emulators config. 
+21:08:54.240 [NamespaceSystem-akka.actor.default-dispatcher-5] INFO com.firebase.core.namespace.NamespaceActor - demo-familylens successfully activated FBKV (SurveyIdle(0)) wait: 2ms, init: 0ms
+21:54:37.681 [NamespaceSystem-blocking-namespace-operation-dispatcher-55] INFO com.firebase.core.stats.EventAuditLog - {"eventId":"e0PifWR/JE5gXr6XFhce0aUv1sc=","namespace":"fake-server","projectNumber":"123456789","eventType":"google.firebase.database.ref.v1.written","flowName":"projects/demo-familylens/topics/us-central1-updateCommunityScore-0","resource":"projects/_/instances/fake-server/refs/ratings/tt40269077/mock_user_12345","evaluationTimestamp":"2026-06-28T18:54:37.651Z","stage":"TRIGGERED"}

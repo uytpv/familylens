@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "movies": {
+      ".read": "auth != null",
+      "$imdbId": {
+        ".write": false
+      }
+    },
+    "ratings": {
+      "$imdbId": {
+        "$userId": {
+          ".read": "auth != null && auth.uid == $userId",
+          ".write": "auth != null && auth.uid == $userId"
+        }
+      }
+    }
+  }
+}

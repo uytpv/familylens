@@ -1,0 +1,511 @@
+/* styles.css - Giao diện cao cấp Glassmorphism dạng Widget nổi cho FamilyLens */
+
+.familylens-widget-wrapper {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 1. collapsed state (floating badge) */
+.familylens-badge-trigger {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-sizing: border-box;
+}
+
+.familylens-badge-trigger:hover {
+  transform: scale(1.12) rotate(5deg);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+.fl-badge-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.fl-badge-text {
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 2px;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. Expanded Card State */
+.familylens-card {
+  width: 330px;
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 16px;
+  box-sizing: border-box;
+  box-shadow: 0 10px 38px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.familylens-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.familylens-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.familylens-logo {
+  font-weight: 800;
+  font-size: 16px;
+  background: linear-gradient(135deg, #e50914 0%, #ff5252 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.familylens-badge {
+  font-size: 10px;
+  font-weight: bold;
+  background: rgba(229, 9, 20, 0.2);
+  color: #ff5252;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(229, 9, 20, 0.4);
+}
+
+.familylens-close-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 24px;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.familylens-close-btn:hover {
+  color: #ef4444;
+}
+
+.familylens-confidence {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 10px;
+  text-align: right;
+  margin-top: -8px;
+}
+
+/* 3. Search Bar styling */
+.familylens-search-bar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+}
+
+.familylens-search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 6px 8px;
+  outline: none;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.familylens-search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.familylens-search-bar button {
+  background: linear-gradient(135deg, #e50914 0%, #b80710 100%);
+  border: none;
+  color: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.familylens-search-bar button:hover {
+  background: linear-gradient(135deg, #f40b17 0%, #c90812 100%);
+}
+
+/* 4. Collapsed vs Expanded Toggles */
+.familylens-widget-wrapper.collapsed .familylens-card {
+  display: none !important;
+}
+
+.familylens-widget-wrapper.expanded .familylens-badge-trigger {
+  display: none !important;
+}
+
+/* Skeleton Loading */
+.familylens-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.familylens-skeleton-line {
+  height: 14px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: loading-animation 1.5s infinite;
+  border-radius: 4px;
+}
+
+.familylens-skeleton-circle {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.05) 75%);
+  background-size: 200% 100%;
+  animation: loading-animation 1.5s infinite;
+  border-radius: 50%;
+}
+
+@keyframes loading-animation {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Main Display */
+.familylens-movie-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+  line-height: 1.3;
+  text-align: center;
+  word-break: break-word;
+}
+
+.familylens-summary {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 12px;
+}
+
+.familylens-score-circle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  font-weight: 800;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+}
+
+.familylens-score-circle:hover {
+  transform: scale(1.06);
+}
+
+.familylens-score-num {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.familylens-score-label {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Safety Level Badge Themes */
+.score-safe {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border: 2px solid #34d399;
+}
+
+.score-ok {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border: 2px solid #fbbf24;
+}
+
+.score-caution {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+  border: 2px solid #fb923c;
+}
+
+.score-not-safe {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  border: 2px solid #f87171;
+}
+
+.score-neutral {
+  background: linear-gradient(135deg, #4b5563 0%, #1f2937 100%);
+  border: 2px solid #9ca3af;
+}
+
+/* Info Labels */
+.familylens-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.familylens-age-tag {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12.5px;
+  align-self: flex-start;
+}
+
+.familylens-community {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.familylens-community-score {
+  font-weight: 700;
+  color: #34d399;
+}
+
+/* Reasons List */
+.familylens-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.familylens-reason-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.3;
+}
+
+.familylens-reason-icon {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Actions */
+.familylens-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.familylens-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+
+.familylens-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.familylens-btn-primary {
+  background: linear-gradient(135deg, #e50914 0%, #b80710 100%);
+  border: none;
+}
+
+.familylens-btn-primary:hover {
+  background: linear-gradient(135deg, #f40b17 0%, #c90812 100%);
+}
+
+.fl-btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Empty State / Welcome */
+.familylens-empty-state {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.familylens-empty-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #ff5252;
+}
+
+.familylens-empty-desc {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.4;
+}
+
+/* Breakdown Panel */
+.familylens-breakdown {
+  display: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 12px;
+  margin-bottom: 12px;
+}
+
+.familylens-breakdown.active {
+  display: block;
+}
+
+.familylens-factor-row {
+  margin-bottom: 10px;
+}
+
+.familylens-factor-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 4px;
+}
+
+.familylens-factor-bar-bg {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.familylens-factor-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  width: 0%;
+  transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Factor Colors */
+.factor-sexual { background: #ec4899; }
+.factor-violence { background: #ef4444; }
+.factor-drugs { background: #a855f7; }
+.factor-language { background: #3b82f6; }
+.factor-disturbing { background: #f97316; }
+
+/* User Rating Panel */
+.familylens-rating-panel {
+  display: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 12px;
+}
+
+.familylens-rating-panel.active {
+  display: block;
+}
+
+.familylens-rating-title {
+  font-size: 11.5px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.familylens-rating-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.familylens-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+}
+
+.familylens-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #e50914;
+  cursor: pointer;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  transition: transform 0.1s;
+}
+
+.familylens-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+.familylens-slider-value {
+  font-size: 12.5px;
+  font-weight: 700;
+  width: 30px;
+  text-align: right;
+  color: #34d399;
+}
+
+.familylens-error-msg {
+  color: #f87171;
+  font-size: 11.5px;
+  margin-bottom: 10px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.familylens-success-msg {
+  color: #34d399;
+  font-size: 11.5px;
+  margin-bottom: 10px;
+  text-align: center;
+}
